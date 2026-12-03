@@ -9,13 +9,19 @@
   <div class="grid-row">
     <div class="row">{{ user.name }}</div>
     <div class="row">{{ user.role }}</div>
-
+    <div class="row">
+      @for (permission of user.permissions; track permission.name) {
+        @if (permission.allowed) {
+          <span class="permission">{{ permission.name }}</span>
+        }
+      }
+    </div>
     <div>
-      <app-button buttonClass="button" (clicked)="toggleDropdown()">
+      <app-button buttonClass="button" (clicked)="toggleDropdown(user.id)">
         <img src="assets/dots.svg" width="20px" height="20px" />
       </app-button>
 
-      @if (isDropdownOpen) {
+      @if (dropdownUserId === user.id) {
         <app-dropdown (removeUser)="onRemoveUser()"></app-dropdown>
       }
     </div>

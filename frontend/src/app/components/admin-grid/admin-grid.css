@@ -1,6 +1,6 @@
 .grid-row {
   display: grid;
-  grid-template-columns: 2fr 2fr 2fr 0.5fr;
+  grid-template-columns: 2fr 2fr 3fr 0.5fr;
 }
 
 .grid-row > div {
@@ -23,12 +23,15 @@
 }
 
 .permission {
-  display: inline-block;
-  color: white;
-  background-color: #aaaaaa;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: #4b5563;
+  background-color: #f3f4f6;
   font-size: 12px;
-  font-weight: 500;
-  border-radius: 20px;
+  border-radius: 4px;
+  line-height: 1.5;
+  white-space: nowrap;
   margin-right: 0.3rem;
-  padding: 5px 12px;
+  padding: 3px 10px;
 }
