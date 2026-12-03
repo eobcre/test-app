@@ -14,13 +14,14 @@ import { User } from '../../services/users';
 export class AdminGrid {
   users = input.required<User[]>();
 
-  isDropdownOpen = false;
+  // dropdown
+  dropdownUserId: number | null = null;
 
-  toggleDropdown(): void {
-    this.isDropdownOpen = !this.isDropdownOpen;
+  toggleDropdown(userId: number): void {
+    console.log(`userId: ${userId}`);
+    this.dropdownUserId = this.dropdownUserId === userId ? null : userId;
   }
 
-  onRemoveUser(): void {
-    this.isDropdownOpen = false;
-  }
+  // dropdown - remove user
+  onRemoveUser(): void {}
 }
