@@ -1,4 +1,6 @@
 <div class="dropdown-container">
-  <app-button buttonClass="button inactivate-button" [disabled]="true"]>Deactivate</app-button>
-  <app-button buttonClass="button remove-button">Remove User</app-button>
+  <app-button buttonClass="button inactivate-button" [disabled]="true" ]>Deactivate</app-button>
+  <app-button (clicked)="onRemoveUser()" buttonClass="button remove-button"
+    >Remove User</app-button
+  >
 </div>

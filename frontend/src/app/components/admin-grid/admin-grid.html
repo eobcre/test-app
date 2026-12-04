@@ -1,4 +1,5 @@
 <div class="grid-row heading">
+  <div></div>
   <div>Name</div>
   <div>Role</div>
   <div>Permissions</div>
@@ -7,6 +8,15 @@
 
 @for (user of users(); track user.id) {
   <div class="grid-row">
+    <div>
+      <input
+        type="radio"
+        name="selectedUser"
+        [value]="user.id"
+        [checked]="selectedUserId() === user.id"
+        (change)="onUserSelected(user.id)"
+      />
+    </div>
     <div class="row">{{ user.name }}</div>
     <div class="row">{{ user.role }}</div>
     <div class="row">
@@ -22,7 +32,7 @@
       </app-button>
 
       @if (dropdownUserId === user.id) {
-        <app-dropdown (removeUser)="onRemoveUser()"></app-dropdown>
+        <app-dropdown [userId]="user.id" (removeUser)="onRemoveUser($event)"></app-dropdown>
       }
     </div>
   </div>

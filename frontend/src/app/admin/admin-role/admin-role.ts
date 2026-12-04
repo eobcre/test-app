@@ -12,26 +12,49 @@ import { UserService, User } from '../../services/users';
   styleUrl: './admin-role.css',
 })
 export class AdminRole implements OnInit {
+  private userService = inject(UserService);
+
   // signal
   users = signal<User[]>([]);
+  selectedUserId = signal<number | null>(null);
 
   // tabs
   adminTab: 'user-management' | 'permissions' = 'user-management';
 
-  private userService = inject(UserService);
-
+  // initial display users
   ngOnInit() {
     this.getUsers();
   }
 
   getUsers() {
-    this.userService.getUsers().subscribe({
+    this.userService.getUsersApi().subscribe({
       next: (res) => {
         this.users.set(res.users);
         // console.log('res', res);
       },
       error: (error) => {
         console.error('Users API error...', error);
+      },
+    });
+  }
+
+  // grid - radio button
+  onUserSelected(id: number): void {
+    this.selectedUserId.set(id);
+
+    console.log(`Selected User ID: ${id}`);
+  }
+
+  // dropdown - remove users
+  onRemoveUser(id: number): void {
+    console.log('admin-role', id);
+    this.userService.removeUsersApi(id).subscribe({
+      next: () => {
+        console.log('removed');
+        this.users.update((users) => users.filter((user) => user.id !== id));
+      },
+      error: (error) => {
+        console.error('Failed to remove user...', error);
       },
     });
   }

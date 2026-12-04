@@ -12,6 +12,11 @@
         >Add User</app-button
       >
     </div>
-    <app-admin-grid [users]="users()" />
+    <app-admin-grid
+      [users]="users()"
+      [selectedUserId]="selectedUserId()"
+      (userSelected)="onUserSelected($event)"
+      (removeUser)="onRemoveUser($event)"
+    />
   </div>
 </div>

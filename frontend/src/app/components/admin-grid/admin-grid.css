@@ -1,6 +1,6 @@
 .grid-row {
   display: grid;
-  grid-template-columns: 2fr 2fr 3fr 0.5fr;
+  grid-template-columns: 0.5fr 2fr 2fr 3fr 0.5fr;
 }
 
 .grid-row > div {

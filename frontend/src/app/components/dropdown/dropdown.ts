@@ -1,4 +1,4 @@
-import { Component, output } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 import { Button } from '../button/button';
 
@@ -9,5 +9,12 @@ import { Button } from '../button/button';
   styleUrl: './dropdown.css',
 })
 export class Dropdown {
+  userId = input.required<number>();
+  removeUser = output<number>();
   clicked = output<void>();
+
+  // event forwarding - remove users
+  onRemoveUser(): void {
+    this.removeUser.emit(this.userId());
+  }
 }

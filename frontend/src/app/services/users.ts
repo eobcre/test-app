@@ -20,9 +20,15 @@ export interface User {
 export class UserService {
   private http = inject(HttpClient);
 
-  getUsers() {
+  // display users
+  getUsersApi() {
     return this.http.get<{ users: User[] }>('http://localhost:3000/api/admin/users', {
       withCredentials: true,
     });
+  }
+
+  // remove users
+  removeUsersApi(id: number) {
+    return this.http.patch(`http://localhost:3000/api/admin/remove/${id}`, {});
   }
 }

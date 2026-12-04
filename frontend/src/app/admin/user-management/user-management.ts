@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 
 import { User } from '../../services/users';
 
@@ -13,4 +13,18 @@ import { Button } from '../../components/button/button';
 })
 export class UserManagement {
   users = input.required<User[]>();
+  selectedUserId = input<number | null>(null);
+
+  userSelected = output<number>();
+  removeUser = output<number>();
+
+  // event forwarding - selected user
+  onUserSelected(id: number): void {
+    this.userSelected.emit(id);
+  }
+
+  // event forwarding - remove users
+  onRemoveUser(id: number): void {
+    this.removeUser.emit(id);
+  }
 }

@@ -19,10 +19,15 @@
   </div>
 
   @if (adminTab === 'user-management') {
-    <app-user-management [users]="users()"></app-user-management>
+    <app-user-management
+      [users]="users()"
+      [selectedUserId]="selectedUserId()"
+      (userSelected)="onUserSelected($event)"
+      (removeUser)="onRemoveUser($event)"
+    ></app-user-management>
   }
 
   @if (adminTab === 'permissions') {
-    <app-permissions></app-permissions>
+    <app-permissions [users]="users()" [selectedUserId]="selectedUserId()"></app-permissions>
   }
 </div>
