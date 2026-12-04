@@ -20,7 +20,8 @@ router.get('/users', verifyToken, async (req, res) => {
         ) AS permissions
         FROM users u 
         JOIN roles r ON u.role_id = r.id
-        LEFT JOIN permissions p ON u.id = p.user_id;`,
+        LEFT JOIN permissions p ON u.id = p.user_id
+        WHERE u.is_deleted = FALSE;`,
     );
     return res.json({ users: result.rows });
   } catch (error) {
@@ -28,6 +29,36 @@ router.get('/users', verifyToken, async (req, res) => {
 
     return res.status(500).json({
       message: 'Error to get user info...',
+    });
+  }
+});
+
+// remove users
+router.patch('/remove/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    // console.log(req.params.id);
+    console.log('Reached.');
+
+    const result = await pool.query(
+      `UPDATE users
+       SET is_deleted = TRUE
+       WHERE id = $1
+       RETURNING id`,
+      [id],
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        message: 'User not found...',
+      });
+    }
+    return res.status(200).json({
+      message: 'User removed.',
+    });
+  } catch (error) {
+    return res.status(500).json({
+      message: 'Faied to remove...',
     });
   }
 });
