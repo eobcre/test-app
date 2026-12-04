@@ -1,12 +1,30 @@
 <div class="container">
   <div class="permissions-container">
-    <div class="heading">
-      <div class="title-container">
-        <h2>Permissions</h2>
-        <p class="title-description">Configure permissions in each role.</p>
-      </div>
-      <div class="dropdown">Editor, Viewer, Admin Dropdown</div>
-      <app-admin-permissons-grid></app-admin-permissons-grid>
+    @for (user of users(); track user.id) {
+      @if (selectedUserId() === user.id) {
+        <div class="user-details">
+          <h1>{{ user.name }}</h1>
+          <p class="user-role">{{ user.role }}</p>
+          <p class="user-email">{{ user.email }}</p>
+        </div>
+      }
+    }
+    <div class="border"></div>
+  </div>
+
+  <div class="permissions-item-container">
+    <div class="permission-item">
+      <input type="checkbox" />
+      <p>Read</p>
+    </div>
+    <div class="permission-item">
+      <input type="checkbox" />
+      <p>Edit</p>
+    </div>
+    <div class="permission-item">
+      <input type="checkbox" />
+      <p>Delete</p>
     </div>
   </div>
+  <app-button buttonClass="button save-permissions-button">Save Permissions</app-button>
 </div>

@@ -62,3 +62,17 @@ button:disabled {
   color: red;
   font-size: 12px;
 }
+
+.save-permissions-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  background-color: #2563eb;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+  margin-top: 3rem;
+  padding: 8px 16px;
+}

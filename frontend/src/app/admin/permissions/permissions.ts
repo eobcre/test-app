@@ -1,11 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
-import { AdminPermissonsGrid } from '../../components/admin-permissons-grid/admin-permissons-grid';
+import { User } from '../../services/users';
+
+import { Button } from '../../components/button/button';
 
 @Component({
   selector: 'app-permissions',
-  imports: [AdminPermissonsGrid],
+  imports: [Button],
   templateUrl: './permissions.html',
   styleUrl: './permissions.css',
 })
-export class Permissions {}
+export class Permissions {
+  users = input.required<User[]>();
+  selectedUserId = input<number | null>(null);
+}
