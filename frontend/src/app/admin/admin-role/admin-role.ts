@@ -2,12 +2,13 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 
 import { UserManagement } from '../user-management/user-management';
 import { Permissions } from '../permissions/permissions';
+import { AdminAddUser } from '../../components/admin-add-user/admin-add-user';
 
 import { UserService, User } from '../../services/users';
 
 @Component({
   selector: 'app-admin-role',
-  imports: [UserManagement, Permissions],
+  imports: [UserManagement, Permissions, AdminAddUser],
   templateUrl: './admin-role.html',
   styleUrl: './admin-role.css',
 })
@@ -16,6 +17,7 @@ export class AdminRole implements OnInit {
 
   // signal
   users = signal<User[]>([]);
+  isAddUserOpen = signal(false);
   selectedUserId = signal<number | null>(null);
 
   // tabs
@@ -36,6 +38,15 @@ export class AdminRole implements OnInit {
         console.error('Users API error...', error);
       },
     });
+  }
+
+  // add user popup
+  onAddUser() {
+    this.isAddUserOpen.set(true);
+  }
+
+  onClose() {
+    this.isAddUserOpen.set(false);
   }
 
   // grid - radio button

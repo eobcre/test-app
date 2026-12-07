@@ -21,6 +21,7 @@
   @if (adminTab === 'user-management') {
     <app-user-management
       [users]="users()"
+      (addUser)="onAddUser()"
       [selectedUserId]="selectedUserId()"
       (userSelected)="onUserSelected($event)"
       (removeUser)="onRemoveUser($event)"
@@ -28,6 +29,10 @@
   }
 
   @if (adminTab === 'permissions') {
-    <app-permissions [users]="users()" [selectedUserId]="selectedUserId()"></app-permissions>
+    <app-permissions [users]="users()" [selectedUserId]="selectedUserId()" />
+  }
+
+  @if (isAddUserOpen()) {
+    <app-admin-add-user (close)="onClose()" />
   }
 </div>

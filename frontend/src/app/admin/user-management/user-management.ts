@@ -15,8 +15,15 @@ export class UserManagement {
   users = input.required<User[]>();
   selectedUserId = input<number | null>(null);
 
+  addUser = output<void>();
+  close = output<void>();
   userSelected = output<number>();
   removeUser = output<number>();
+
+  // event forwarding - close
+  onClose() {
+    this.close.emit();
+  }
 
   // event forwarding - selected user
   onUserSelected(id: number): void {

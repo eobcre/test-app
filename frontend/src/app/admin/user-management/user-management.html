@@ -6,7 +6,7 @@
         <p class="title-description">Manage users with add, edit and status change.</p>
       </div>
 
-      <app-button buttonClass="button add-user-button"
+      <app-button buttonClass="button add-user-button" (clicked)="addUser.emit()"
         ><span class="plus-icon">
           <img src="assets/add.svg" alt="AddIcon" width="16px" height="16px" /></span
         >Add User</app-button
