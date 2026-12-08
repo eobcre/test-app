@@ -33,12 +33,34 @@ router.get('/users', verifyToken, async (req, res) => {
   }
 });
 
+// get selected user
+router.get('/:userId', verifyToken, async (req, res) => {
+  console.log('userId:', req.params.userId);
+
+  try {
+    const result = await pool.query(
+      `SELECT can_read, can_edit, can_delete
+       FROM permissions
+       WHERE user_id = $1`,
+      [req.params.userId],
+    );
+
+    console.log('DB result:', result.rows);
+
+    res.json({
+      permissions: result.rows[0],
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error...' });
+    console.error('Get Permissions API Error:', error);
+  }
+});
+
 // remove users
 router.patch('/remove/:id', async (req, res) => {
   try {
     const { id } = req.params;
     // console.log(req.params.id);
-    console.log('Reached.');
 
     const result = await pool.query(
       `UPDATE users
