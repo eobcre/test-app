@@ -1,9 +1,9 @@
 import { Component, input, output } from '@angular/core';
 
-import { User } from '../../services/users';
+import { User } from '../../../services/users';
 
-import { AdminGrid } from '../../components/admin-grid/admin-grid';
-import { Button } from '../../components/button/button';
+import { AdminGrid } from '../../../components/admin-grid/admin-grid';
+import { Button } from '../../../components/button/button';
 
 @Component({
   selector: 'app-user-management',

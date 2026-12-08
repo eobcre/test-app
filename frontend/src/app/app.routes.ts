@@ -7,7 +7,7 @@ import { ApiPage } from './router-outlet/api-page/api-page';
 import { DbSearch } from './router-outlet/db-search/db-search';
 
 // admin
-import { AdminRole } from './admin/admin-role/admin-role';
+import { AdminRole } from './admin/admin-main-page/admin-role';
 
 // login
 import { Login } from './router-outlet/login/login';

@@ -1,8 +1,8 @@
 import { Component, inject, signal, input } from '@angular/core';
 
-import { UserService, User, UserPermissions } from '../../services/users';
+import { UserService, User, UserPermissions } from '../../../services/users';
 
-import { Button } from '../../components/button/button';
+import { Button } from '../../../components/button/button';
 
 @Component({
   selector: 'app-permissions',
@@ -21,7 +21,7 @@ export class Permissions {
     can_read: false,
     can_edit: false,
     can_delete: false,
-  })
+  });
 
   ngOnInit() {
     this.getPermissions();
