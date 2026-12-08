@@ -1,9 +1,9 @@
 import { Component, input, output } from '@angular/core';
 
-import { Button } from '../button/button';
-import { Dropdown } from '../dropdown/dropdown';
+import { Button } from '../../button/button';
+import { Dropdown } from '../../dropdown/dropdown';
 
-import { User } from '../../services/users';
+import { User } from '../../../services/users';
 
 @Component({
   selector: 'app-admin-grid',

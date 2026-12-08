@@ -2,7 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 
 import { UserManagement } from '../tabs/user-management/user-management';
 import { Permissions } from '../tabs/permissions/permissions';
-import { AdminAddUser } from '../../components/admin-add-user/admin-add-user';
+import { AdminAddUser } from '../../components/admin/admin-add-user/admin-add-user';
 
 import { UserService, User } from '../../services/users';
 
