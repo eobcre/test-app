@@ -1,6 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
+export interface UserPermissions {
+  can_read: boolean;
+  can_edit: boolean;
+  can_delete: boolean;
+}
+
 export interface Permission {
   name: string;
   allowed: boolean;
@@ -20,11 +26,21 @@ export interface User {
 export class UserService {
   private http = inject(HttpClient);
 
-  // display users
+  // get users
   getUsersApi() {
     return this.http.get<{ users: User[] }>('http://localhost:3000/api/admin/users', {
       withCredentials: true,
     });
+  }
+
+  // get user permissions
+  getPermissionsApi(userId: number) {
+    return this.http.get<{ permissions: UserPermissions }>(
+      `http://localhost:3000/api/admin/${userId}`,
+      {
+        withCredentials: true,
+      },
+    );
   }
 
   // remove users

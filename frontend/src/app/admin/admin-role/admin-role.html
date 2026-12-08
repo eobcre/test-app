@@ -29,7 +29,11 @@
   }
 
   @if (adminTab === 'permissions') {
-    <app-permissions [users]="users()" [selectedUserId]="selectedUserId()" />
+    <app-permissions
+      [users]="users()"
+      [userId]="selectedUserId()"
+      [selectedUserId]="selectedUserId()"
+    />
   }
 
   @if (isAddUserOpen()) {

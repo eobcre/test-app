@@ -11,20 +11,25 @@
     }
     <div class="border"></div>
   </div>
-
-  <div class="permissions-item-container">
-    <div class="permission-item">
-      <input type="checkbox" />
-      <p>Read</p>
+  @if (selectedUserId()) {
+    <div class="permissions-item-container">
+      <div class="permission-item">
+        <input type="checkbox" [checked]="permissions().can_read" />
+        <p>Read</p>
+      </div>
+      <div class="permission-item">
+        <input type="checkbox" [checked]="permissions().can_edit" />
+        <p>Edit</p>
+      </div>
+      <div class="permission-item">
+        <input type="checkbox" [checked]="permissions().can_delete" />
+        <p>Delete</p>
+      </div>
     </div>
-    <div class="permission-item">
-      <input type="checkbox" />
-      <p>Edit</p>
+    <app-button buttonClass="button save-permissions-button">Save Permissions</app-button>
+  } @else {
+    <div class="empty-message-container">
+      <p class="empty-message">There is no user. Select the user in user management tab.</p>
     </div>
-    <div class="permission-item">
-      <input type="checkbox" />
-      <p>Delete</p>
-    </div>
-  </div>
-  <app-button buttonClass="button save-permissions-button">Save Permissions</app-button>
+  }
 </div>

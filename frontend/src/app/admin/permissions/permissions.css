@@ -29,3 +29,15 @@
   border: 1px solid lightgray;
   margin-top: 2rem;
 }
+
+.empty-message-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.empty-message {
+  color: rgb(164, 161, 161);
+  font-size: 15px;
+  font-style: italic;
+}

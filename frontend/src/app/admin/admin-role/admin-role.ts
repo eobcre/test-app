@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 
 import { UserManagement } from '../user-management/user-management';
 import { Permissions } from '../permissions/permissions';
@@ -12,7 +12,7 @@ import { UserService, User } from '../../services/users';
   templateUrl: './admin-role.html',
   styleUrl: './admin-role.css',
 })
-export class AdminRole implements OnInit {
+export class AdminRole {
   private userService = inject(UserService);
 
   // signal
@@ -58,10 +58,9 @@ export class AdminRole implements OnInit {
 
   // dropdown - remove users
   onRemoveUser(id: number): void {
-    console.log('admin-role', id);
     this.userService.removeUsersApi(id).subscribe({
       next: () => {
-        console.log('removed');
+        console.log('Removed.');
         this.users.update((users) => users.filter((user) => user.id !== id));
       },
       error: (error) => {
