@@ -47,4 +47,11 @@ export class UserService {
   removeUsersApi(id: number) {
     return this.http.patch(`http://localhost:3000/api/admin/remove/${id}`, {});
   }
+
+  // save permissions (update)
+  savePermissionsApi(userId: number, permissions: UserPermissions) {
+    return this.http.put(`http://localhost:3000/api/admin/${userId}/permissions`, permissions, {
+      withCredentials: true,
+    });
+  }
 }

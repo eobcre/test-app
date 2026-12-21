@@ -85,4 +85,36 @@ router.patch('/remove/:id', async (req, res) => {
   }
 });
 
+// update and save user permissions
+router.put('/:userId/permissions', verifyToken, async (req, res) => {
+  const { userId } = req.params;
+  const { can_read, can_edit, can_delete } = req.body;
+
+  try {
+    const result = await pool.query(
+      `UPDATE permissions
+       SET can_read = $1, can_edit = $2, can_delete = $3
+       WHERE user_id = $4
+       RETURNING *`,
+      [can_read, can_edit, can_delete, userId],
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        message: 'User not found...',
+      });
+    }
+
+    return res.json({
+      message: 'Permissions updated successfully.',
+      permissions: result.rows[0],
+    });
+  } catch (error) {
+    console.error('Update Permissions API Error:', error);
+    return res.status(500).json({
+      message: 'Error updating permissions.',
+    });
+  }
+});
+
 export default router;

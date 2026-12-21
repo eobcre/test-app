@@ -14,19 +14,33 @@
   @if (selectedUserId()) {
     <div class="permissions-item-container">
       <div class="permission-item">
-        <input type="checkbox" [checked]="permissions().can_read" />
+        <input
+          type="checkbox"
+          [checked]="permissions().can_read"
+          (change)="onPermissionChange('can_read', $event.target.checked)"
+        />
         <p>Read</p>
       </div>
       <div class="permission-item">
-        <input type="checkbox" [checked]="permissions().can_edit" />
+        <input
+          type="checkbox"
+          [checked]="permissions().can_edit"
+          (change)="onPermissionChange('can_edit', $event.target.checked)"
+        />
         <p>Edit</p>
       </div>
       <div class="permission-item">
-        <input type="checkbox" [checked]="permissions().can_delete" />
+        <input
+          type="checkbox"
+          [checked]="permissions().can_delete"
+          (change)="onPermissionChange('can_delete', $event.target.checked)"
+        />
         <p>Delete</p>
       </div>
     </div>
-    <app-button buttonClass="button save-permissions-button">Save Permissions</app-button>
+    <app-button (click)="onSavePermissions()" buttonClass="button save-permissions-button"
+      >Save Permissions</app-button
+    >
   } @else {
     <div class="empty-message-container">
       <p class="empty-message">There is no user. Select the user in user management tab.</p>

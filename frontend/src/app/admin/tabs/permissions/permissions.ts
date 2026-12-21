@@ -44,4 +44,26 @@ export class Permissions {
       },
     });
   }
+
+  onPermissionChange(key: keyof UserPermissions, checked: boolean) {
+    this.permissions.update((curr) => ({
+      ...curr,
+      [key]: checked,
+    }));
+  }
+
+  onSavePermissions() {
+    const id = this.userId();
+
+    if (id === null) return;
+
+    this.userService.savePermissionsApi(id, this.permissions()).subscribe({
+      next: (res) => {
+        console.log('Permissions saved successfully:', res);
+      },
+      error: (error) => {
+        console.error('Error saving permissions:', error);
+      },
+    });
+  }
 }
