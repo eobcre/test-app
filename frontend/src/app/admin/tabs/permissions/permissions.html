@@ -17,7 +17,12 @@
         <input
           type="checkbox"
           [checked]="permissions().can_read"
-          (change)="onPermissionChange('can_read', $event.target.checked)"
+          (change)="
+            onPermissionChange.emit({
+              key: 'can_read',
+              checked: $any($event.target).checked,
+            })
+          "
         />
         <p>Read</p>
       </div>
@@ -25,7 +30,12 @@
         <input
           type="checkbox"
           [checked]="permissions().can_edit"
-          (change)="onPermissionChange('can_edit', $event.target.checked)"
+          (change)="
+            onPermissionChange.emit({
+              key: 'can_edit',
+              checked: $any($event.target).checked,
+            })
+          "
         />
         <p>Edit</p>
       </div>
@@ -33,12 +43,17 @@
         <input
           type="checkbox"
           [checked]="permissions().can_delete"
-          (change)="onPermissionChange('can_delete', $event.target.checked)"
+          (change)="
+            onPermissionChange.emit({
+              key: 'can_delete',
+              checked: $any($event.target).checked,
+            })
+          "
         />
         <p>Delete</p>
       </div>
     </div>
-    <app-button (click)="onSavePermissions()" buttonClass="button save-permissions-button"
+    <app-button (click)="savePermissions.emit()" buttonClass="button save-permissions-button"
       >Save Permissions</app-button
     >
   } @else {
@@ -46,4 +61,6 @@
       <p class="empty-message">There is no user. Select the user in user management tab.</p>
     </div>
   }
+
+  <p class="save-message">{{ saveMessage() }}</p>
 </div>

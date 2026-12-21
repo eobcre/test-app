@@ -7,7 +7,7 @@ import { ApiPage } from './router-outlet/api-page/api-page';
 import { DbSearch } from './router-outlet/db-search/db-search';
 
 // admin
-import { AdminRole } from './admin/admin-main-page/admin-main-page';
+import { AdminMainPage } from './admin/admin-main-page/admin-main-page';
 
 // login
 import { Login } from './router-outlet/login/login';
@@ -22,8 +22,8 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'admin-role',
-    component: AdminRole,
+    path: 'admin-main-page',
+    component: AdminMainPage,
     canActivate: [roleGuard],
   },
   {

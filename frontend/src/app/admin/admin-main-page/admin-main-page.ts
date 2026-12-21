@@ -2,23 +2,27 @@ import { Component, inject, signal } from '@angular/core';
 
 import { UserManagement } from '../tabs/user-management/user-management';
 import { Permissions } from '../tabs/permissions/permissions';
-import { AdminAddUser } from '../../components/admin/admin-add-user/admin-add-user';
-
-import { UserService, User } from '../../services/users';
+import { UserService, User, UserPermissions } from '../../services/users';
 
 @Component({
   selector: 'app-admin-role',
-  imports: [UserManagement, Permissions, AdminAddUser],
+  imports: [UserManagement, Permissions],
   templateUrl: './admin-main-page.html',
   styleUrl: './admin-main-page.css',
 })
-export class AdminRole {
+export class AdminMainPage {
   private userService = inject(UserService);
 
   // signal
   users = signal<User[]>([]);
   isAddUserOpen = signal(false);
   selectedUserId = signal<number | null>(null);
+  permissions = signal<UserPermissions>({
+    can_read: false,
+    can_edit: false,
+    can_delete: false,
+  });
+  saveMessage = signal<string>('');
 
   // tabs
   adminTab: 'user-management' | 'permissions' = 'user-management';
@@ -40,15 +44,6 @@ export class AdminRole {
     });
   }
 
-  // add user popup
-  onAddUser() {
-    this.isAddUserOpen.set(true);
-  }
-
-  onClose() {
-    this.isAddUserOpen.set(false);
-  }
-
   // grid - radio button
   onUserSelected(id: number): void {
     this.selectedUserId.set(id);
@@ -67,5 +62,34 @@ export class AdminRole {
         console.error('Failed to remove user...', error);
       },
     });
+  }
+
+  // save permissions
+  onSavePermissions() {
+    const id = this.selectedUserId();
+
+    if (id === null) return;
+
+    this.userService.savePermissionsApi(id, this.permissions()).subscribe({
+      next: (res) => {
+        console.log('Permissions saved successfully:', res);
+        this.saveMessage.set('Permissions saved successfully.');
+        // clear message in 3 sec
+        setTimeout(() => {
+          this.saveMessage.set('');
+        }, 3000); // Clear the message after 3 seconds
+      },
+      error: (error) => {
+        console.error('Error saving permissions:', error);
+      },
+    });
+  }
+
+  // check on change permissions
+  onPermissionChange(key: keyof UserPermissions, checked: boolean) {
+    this.permissions.update((curr) => ({
+      ...curr,
+      [key]: checked,
+    }));
   }
 }

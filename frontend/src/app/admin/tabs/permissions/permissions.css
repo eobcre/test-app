@@ -41,3 +41,9 @@
   font-size: 15px;
   font-style: italic;
 }
+
+.save-message {
+  color: green;
+  font-size: 14px;
+  margin-top: 1rem;
+}

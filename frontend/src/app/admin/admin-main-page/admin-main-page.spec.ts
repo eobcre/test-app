@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AdminRole } from './admin-role';
+import { AdminMainPage } from './admin-main-page';
 
-describe('AdminRole', () => {
-  let component: AdminRole;
-  let fixture: ComponentFixture<AdminRole>;
+describe('AdminMainPage', () => {
+  let component: AdminMainPage;
+  let fixture: ComponentFixture<AdminMainPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminRole],
+      imports: [AdminMainPage],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AdminRole);
+    fixture = TestBed.createComponent(AdminMainPage);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
