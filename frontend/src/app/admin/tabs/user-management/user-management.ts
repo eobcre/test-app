@@ -3,11 +3,10 @@ import { Component, input, output } from '@angular/core';
 import { User } from '../../../services/users';
 
 import { AdminGrid } from '../../../components/admin/admin-grid/admin-grid';
-import { Button } from '../../../components/button/button';
 
 @Component({
   selector: 'app-user-management',
-  imports: [AdminGrid, Button],
+  imports: [AdminGrid],
   templateUrl: './user-management.html',
   styleUrl: './user-management.css',
 })
