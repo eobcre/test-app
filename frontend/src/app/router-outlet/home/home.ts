@@ -9,5 +9,6 @@ import { AuthService } from '../../auth/auth-service';
   styleUrl: './home.css',
 })
 export class Home {
+  // inject
   authService = inject(AuthService);
 }

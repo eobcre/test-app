@@ -18,21 +18,23 @@ export class Login {
     password: new FormControl(''),
   });
 
-  // signal
-  errorMessage = signal<string>('');
-
-  // api
+  // inject
   private loginService = inject(LoginService);
   private router = inject(Router);
+
+  // signal
+  errorMessage = signal<string>('');
 
   onLoginInputChange(value: string) {
     // console.log(value);
     this.errorMessage.set('');
   }
 
+  // login button
   onLogin() {
     // console.log('Login button clicked');
 
+    // validation
     if (this.loginForm.invalid) {
       return;
     }

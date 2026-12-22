@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment.development';
 
 export interface UserPermissions {
   can_read: boolean;
@@ -28,7 +29,7 @@ export class UserService {
 
   // get users
   getUsersApi() {
-    return this.http.get<{ users: User[] }>('http://localhost:3000/api/admin/users', {
+    return this.http.get<{ users: User[] }>('${environment.apiUrl}/api/admin/users', {
       withCredentials: true,
     });
   }
@@ -36,7 +37,7 @@ export class UserService {
   // get user permissions
   getPermissionsApi(userId: number) {
     return this.http.get<{ permissions: UserPermissions }>(
-      `http://localhost:3000/api/admin/${userId}`,
+      `${environment.apiUrl}/api/admin/${userId}`,
       {
         withCredentials: true,
       },
@@ -45,12 +46,12 @@ export class UserService {
 
   // remove users
   removeUsersApi(id: number) {
-    return this.http.patch(`http://localhost:3000/api/admin/remove/${id}`, {});
+    return this.http.patch(`${environment.apiUrl}/api/admin/remove/${id}`, {});
   }
 
   // save permissions (update)
   savePermissionsApi(userId: number, permissions: UserPermissions) {
-    return this.http.put(`http://localhost:3000/api/admin/${userId}/permissions`, permissions, {
+    return this.http.put(`${environment.apiUrl}/${userId}/permissions`, permissions, {
       withCredentials: true,
     });
   }

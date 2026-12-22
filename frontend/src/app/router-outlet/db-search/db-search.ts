@@ -14,6 +14,14 @@ import { Pagination } from '../../components/pagination/pagination';
   styleUrl: './db-search.css',
 })
 export class DbSearch {
+  // inject
+  private hospitalService = inject(HospitalService);
+
+  // debouce
+  private searchTerms = new Subject<string>();
+  // pagination
+  private currentSearchTerm = '';
+
   // signal
   hospitals = signal<HospitalType[]>([]);
   searchCompleted = signal(false);
@@ -25,14 +33,7 @@ export class DbSearch {
   // tabs
   activeTab: 'search' | 'edit' = 'search';
 
-  // api
-  private hospitalService = inject(HospitalService);
-  // debouce
-  private searchTerms = new Subject<string>();
-  // pagination
-  private currentSearchTerm = '';
-
-  // initial exec
+  // initial display
   constructor() {
     this.searchTerms.pipe(debounceTime(300), distinctUntilChanged()).subscribe({
       next: (value) => {
@@ -46,7 +47,6 @@ export class DbSearch {
 
   onInputChange(value: string) {
     // console.log(value);
-
     this.searchTerms.next(value);
     this.errorMessage.set('');
   }
