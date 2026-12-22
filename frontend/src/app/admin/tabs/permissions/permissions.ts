@@ -11,6 +11,7 @@ import { Button } from '../../../components/button/button';
   styleUrl: './permissions.css',
 })
 export class Permissions {
+  // inject
   private userService = inject(UserService);
 
   // input
@@ -28,7 +29,7 @@ export class Permissions {
     checked: boolean;
   }>();
 
-  // initial display
+  // initial display - retrieve permissions
   ngOnInit() {
     this.getPermissions();
   }

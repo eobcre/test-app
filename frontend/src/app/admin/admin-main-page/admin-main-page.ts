@@ -11,6 +11,7 @@ import { UserService, User, UserPermissions } from '../../services/users';
   styleUrl: './admin-main-page.css',
 })
 export class AdminMainPage {
+  // inject
   private userService = inject(UserService);
 
   // signal
@@ -27,7 +28,7 @@ export class AdminMainPage {
   // tabs
   adminTab: 'user-management' | 'permissions' = 'user-management';
 
-  // initial display users
+  // initial display - all users - user management tab
   ngOnInit() {
     this.getUsers();
   }
@@ -44,14 +45,13 @@ export class AdminMainPage {
     });
   }
 
-  // grid - radio button
+  // grid - radio button - user management tab
   onUserSelected(id: number): void {
     this.selectedUserId.set(id);
-
-    console.log(`Selected User ID: ${id}`);
+    // console.log(`Selected User ID: ${id}`);
   }
 
-  // dropdown - remove users
+  // dropdown - remove users - user management tab
   onRemoveUser(id: number): void {
     this.userService.removeUsersApi(id).subscribe({
       next: () => {
@@ -64,10 +64,10 @@ export class AdminMainPage {
     });
   }
 
-  // save permissions
+  // save permissions - permissions tab
   onSavePermissions() {
+    // validation
     const id = this.selectedUserId();
-
     if (id === null) return;
 
     this.userService.savePermissionsApi(id, this.permissions()).subscribe({
@@ -85,7 +85,7 @@ export class AdminMainPage {
     });
   }
 
-  // check on change permissions
+  // check on update permissions - permissions tab
   onPermissionChange(key: keyof UserPermissions, checked: boolean) {
     this.permissions.update((curr) => ({
       ...curr,

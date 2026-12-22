@@ -12,12 +12,15 @@ import { User } from '../../../services/users';
   styleUrl: './admin-grid.css',
 })
 export class AdminGrid {
+  // input
   users = input.required<User[]>();
   selectedUserId = input<number | null>(null);
 
+  // output
   userSelected = output<number>();
   removeUser = output<number>();
 
+  // toggle dropdown
   dropdownUserId: number | null = null;
 
   toggleDropdown(userId: number): void {

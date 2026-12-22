@@ -11,9 +11,11 @@ import { AdminGrid } from '../../../components/admin/admin-grid/admin-grid';
   styleUrl: './user-management.css',
 })
 export class UserManagement {
+  // input
   users = input.required<User[]>();
   selectedUserId = input<number | null>(null);
 
+  // output
   addUser = output<void>();
   close = output<void>();
   userSelected = output<number>();
